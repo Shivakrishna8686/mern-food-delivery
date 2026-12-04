@@ -1,4 +1,4 @@
-﻿import { useState } from 'react';
+import { useState } from 'react';
 import PaymentModal from './PaymentModal';
 
 export default function CartSidebar({

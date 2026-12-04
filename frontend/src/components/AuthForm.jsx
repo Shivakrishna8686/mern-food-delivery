@@ -1,4 +1,4 @@
-﻿import { useState } from 'react';
+import { useState } from 'react';
 import api from '../api/axios';
 
 export default function AuthForm({ onSuccess, showNotice }) {

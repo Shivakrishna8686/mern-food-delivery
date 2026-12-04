@@ -1,4 +1,4 @@
-﻿import { useState } from 'react';
+import { useState } from 'react';
 
 export default function PaymentModal({ totalAmount, onConfirm, onCancel }) {
   const [method, setMethod] = useState('UPI');
@@ -23,7 +23,7 @@ export default function PaymentModal({ totalAmount, onConfirm, onCancel }) {
           <h3>QuickBite Secure Pay</h3>
           <button type="button" className="close-btn" onClick={onCancel}>âœ•</button>
         </div>
-        <p className="pay-amount">Amount Payable: <strong>â‚¹{totalAmount}</strong></p>
+        <p className="pay-amount">Amount Payable: <strong>₹{totalAmount}</strong></p>
 
         <div className="pay-tabs">
           <button type="button" className={method === 'UPI' ? 'pill active' : 'pill'} onClick={() => setMethod('UPI')}>
@@ -60,7 +60,7 @@ export default function PaymentModal({ totalAmount, onConfirm, onCancel }) {
             </>
           )}
           <button type="submit" className="order-btn" disabled={processing}>
-            {processing ? 'Processing Payment...' : `Pay â‚¹${totalAmount} Now`}
+            {processing ? 'Processing Payment...' : `Pay ₹${totalAmount} Now`}
           </button>
         </form>
       </div>

@@ -1,4 +1,4 @@
-﻿export default function MenuSection({
+export default function MenuSection({
   foods,
   categories,
   selectedCategory,
@@ -40,7 +40,7 @@
               <h3>{food.name}</h3>
               <p>{food.description}</p>
               <div className="food-footer">
-                <strong>â‚¹{food.price}</strong>
+                <strong>₹{food.price}</strong>
                 <button onClick={() => addToCart(food)}>Add +</button>
               </div>
             </div>

@@ -1,4 +1,4 @@
-﻿export default function Navbar({ view, setView, user, logout }) {
+export default function Navbar({ view, setView, user, logout }) {
   return (
     <header className="navbar">
       <h1 onClick={() => setView('menu')} style={{ cursor: 'pointer' }}>QuickBite Express</h1>
