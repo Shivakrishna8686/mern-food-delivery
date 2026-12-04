@@ -21,7 +21,7 @@ export default function PaymentModal({ totalAmount, onConfirm, onCancel }) {
       <div className="modal-card">
         <div className="modal-header">
           <h3>QuickBite Secure Pay</h3>
-          <button type="button" className="close-btn" onClick={onCancel}>?</button>
+          <button type="button" className="close-btn" onClick={onCancel}>✕</button>
         </div>
         <p className="pay-amount">Amount Payable: <strong>₹{totalAmount}</strong></p>
 
@@ -60,7 +60,7 @@ export default function PaymentModal({ totalAmount, onConfirm, onCancel }) {
             </>
           )}
           <button type="submit" className="order-btn" disabled={processing}>
-            {processing ? 'Processing Payment...' : `Pay ?${totalAmount} Now`}
+            {processing ? 'Processing Payment...' : `Pay ₹${totalAmount} Now`}
           </button>
         </form>
       </div>
