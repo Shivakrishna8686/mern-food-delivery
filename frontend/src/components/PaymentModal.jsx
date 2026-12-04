@@ -4,7 +4,7 @@ export default function PaymentModal({ totalAmount, onConfirm, onCancel }) {
   const [utr, setUtr] = useState('');
   const upiId = import.meta.env.VITE_UPI_ID || 'yourupi@okicici';
   const upiLink = `upi://pay?pa=${encodeURIComponent(upiId)}&pn=${encodeURIComponent('QuickBite Express')}&am=${totalAmount}&cu=INR`;
-  const qrUrl = `https://qrserver.com{encodeURIComponent(upiLink)}`;
+  const qrUrl = ['https:/', 'api.qrserver.com', 'v1', 'create-qr-code', '?size=200x200&data=' + encodeURIComponent(upiLink)].join('/');
 
   const handleSubmit = (e) => {
     e.preventDefault();
