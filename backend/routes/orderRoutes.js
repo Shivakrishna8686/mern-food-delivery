@@ -1,4 +1,4 @@
-import express from 'express';
+﻿import express from 'express';
 import Order from '../models/Order.js';
 import { verifyAdmin, verifyUser, optionalUser } from '../middleware/authMiddleware.js';
 
@@ -25,6 +25,44 @@ router.post('/', optionalUser, async (req, res) => {
   } catch (err) {
     res.status(400).json({ error: err.message });
   }
+});
+
+// Automated Webhook: Extracts 12-digit UTR from bank SMS/notification text
+router.post('/upi-webhook', async (req, res) => {
+  try {
+    const { text } = req.body;
+    if (!text) return res.status(400).json({ error: 'SMS text is required' });
+
+    const utrMatch = text.match(/\b\d{12}\b/);
+    if (!utrMatch) {
+      return res.status(400).json({ error: 'No 12-digit UTR found in message' });
+    }
+
+    const utr = utrMatch[0];
+    const order = await Order.findOneAndUpdate(
+      { transactionId: utr, paymentStatus: 'Pending Verification' },
+      { paymentStatus: 'Paid' },
+      { new: true }
+    );
+
+    if (!order) {
+      return res.status(404).json({ error: `No pending order matched UTR ${utr}` });
+    }
+
+    res.json({ message: `Order #${order._id.slice(-6)} verified via UTR ${utr}`, order });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+// Manual Admin Payment Verification
+router.patch('/:id/verify-payment', verifyAdmin, async (req, res) => {
+  const updated = await Order.findByIdAndUpdate(
+    req.params.id,
+    { paymentStatus: 'Paid' },
+    { new: true }
+  );
+  res.json(updated);
 });
 
 router.patch('/:id/status', verifyAdmin, async (req, res) => {

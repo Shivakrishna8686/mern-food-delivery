@@ -1,4 +1,4 @@
-import { useState } from 'react';
+﻿import { useState } from 'react';
 import PaymentModal from './PaymentModal';
 
 export default function CartSidebar({
@@ -25,9 +25,9 @@ export default function CartSidebar({
     }
   };
 
-  const handleOnlineSuccess = (transactionId) => {
+  const handleOnlineSuccess = (utr) => {
     setShowGateway(false);
-    placeOrder({ paymentMethod: 'Online', paymentStatus: 'Paid', transactionId });
+    placeOrder({ paymentMethod: 'Online', paymentStatus: 'Pending Verification', transactionId: utr });
   };
 
   return (
@@ -69,10 +69,10 @@ export default function CartSidebar({
             />
             <select value={paymentMethod} onChange={(e) => setPaymentMethod(e.target.value)}>
               <option value="COD">Cash on Delivery (COD)</option>
-              <option value="Online">Pay Online (UPI / Card)</option>
+              <option value="Online">Pay via UPI QR (Instant Transfer)</option>
             </select>
             <button type="submit" className="order-btn">
-              {paymentMethod === 'Online' ? `Proceed to Pay ₹${totalAmount}` : 'Place Order'}
+              {paymentMethod === 'Online' ? `Show UPI QR (₹${totalAmount})` : 'Place Order'}
             </button>
           </form>
         </>
@@ -99,4 +99,3 @@ export default function CartSidebar({
     </aside>
   );
 }
-

@@ -1,70 +1,58 @@
-import { useState } from 'react';
+﻿import { useState } from 'react';
 
 export default function PaymentModal({ totalAmount, onConfirm, onCancel }) {
-  const [method, setMethod] = useState('UPI');
-  const [upiId, setUpiId] = useState('');
-  const [cardNumber, setCardNumber] = useState('');
-  const [processing, setProcessing] = useState(false);
+  const [utr, setUtr] = useState('');
+  const upiId = import.meta.env.VITE_UPI_ID || 'yourupi@okicici';
+  const upiLink = `upi://pay?pa=${encodeURIComponent(upiId)}&pn=${encodeURIComponent('QuickBite Express')}&am=${totalAmount}&cu=INR`;
+  const qrUrl = `https://qrserver.com{encodeURIComponent(upiLink)}`;
 
-  const handlePay = (e) => {
+  const handleSubmit = (e) => {
     e.preventDefault();
-    setProcessing(true);
-    setTimeout(() => {
-      const txnId = 'TXN' + Math.floor(100000000 + Math.random() * 900000000);
-      setProcessing(false);
-      onConfirm(txnId);
-    }, 1200);
+    if (!/^\d{12}$/.test(utr.trim())) return;
+    onConfirm(utr.trim());
   };
 
   return (
     <div className="modal-backdrop">
-      <div className="modal-card">
+      <div className="modal-card" style={{ textAlign: 'center' }}>
         <div className="modal-header">
-          <h3>QuickBite Secure Pay</h3>
-          <button type="button" className="close-btn" onClick={onCancel}>âœ•</button>
-        </div>
-        <p className="pay-amount">Amount Payable: <strong>₹{totalAmount}</strong></p>
-
-        <div className="pay-tabs">
-          <button type="button" className={method === 'UPI' ? 'pill active' : 'pill'} onClick={() => setMethod('UPI')}>
-            UPI / QR
-          </button>
-          <button type="button" className={method === 'Card' ? 'pill active' : 'pill'} onClick={() => setMethod('Card')}>
-            Credit / Debit Card
-          </button>
+          <h3>Scan &amp; Pay via UPI</h3>
+          <button type="button" className="close-btn" onClick={onCancel}>X</button>
         </div>
 
-        <form onSubmit={handlePay} className="checkout-form" style={{ marginTop: '14px' }}>
-          {method === 'UPI' ? (
-            <input
-              type="text"
-              placeholder="Enter UPI ID (e.g., shiva@okicici)"
-              value={upiId}
-              onChange={(e) => setUpiId(e.target.value)}
-              required
-            />
-          ) : (
-            <>
-              <input
-                type="text"
-                placeholder="Card Number (16 digits)"
-                maxLength="16"
-                value={cardNumber}
-                onChange={(e) => setCardNumber(e.target.value)}
-                required
-              />
-              <div style={{ display: 'flex', gap: '10px' }}>
-                <input type="text" placeholder="MM/YY" maxLength="5" required style={{ flex: 1 }} />
-                <input type="password" placeholder="CVV" maxLength="3" required style={{ flex: 1 }} />
-              </div>
-            </>
-          )}
-          <button type="submit" className="order-btn" disabled={processing}>
-            {processing ? 'Processing Payment...' : `Pay ₹${totalAmount} Now`}
+        <p className="pay-amount">Payable Amount: <strong>₹{totalAmount}</strong></p>
+
+        <div style={{ margin: '12px auto', padding: '10px', border: '1px solid #eee', borderRadius: '8px', width: 'fit-content', background: '#fff' }}>
+          <img src={qrUrl} alt="UPI QR Code" width="190" height="190" />
+        </div>
+
+        <p style={{ fontSize: '13px', color: '#555', marginBottom: '8px' }}>
+          UPI ID: <strong>{upiId}</strong>
+        </p>
+
+        <a
+          href={upiLink}
+          style={{ display: 'inline-block', fontSize: '13px', color: '#ff5200', fontWeight: '600', marginBottom: '14px', textDecoration: 'underline' }}
+        >
+          Open in Mobile UPI App
+        </a>
+
+        <form onSubmit={handleSubmit} className="checkout-form">
+          <input
+            type="text"
+            placeholder="Enter 12-digit UTR / UPI Ref No."
+            maxLength="12"
+            pattern="\d{12}"
+            title="Please enter the exact 12-digit UPI transaction reference number"
+            value={utr}
+            onChange={(e) => setUtr(e.target.value.replace(/\D/g, ''))}
+            required
+          />
+          <button type="submit" className="order-btn">
+            Submit UTR &amp; Place Order
           </button>
         </form>
       </div>
     </div>
   );
 }
-

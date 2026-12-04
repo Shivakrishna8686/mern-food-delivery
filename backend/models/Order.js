@@ -1,4 +1,4 @@
-import mongoose from 'mongoose';
+﻿import mongoose from 'mongoose';
 
 const orderSchema = new mongoose.Schema({
   userId: { type: mongoose.Schema.Types.ObjectId, ref: 'User', default: null },
@@ -13,7 +13,7 @@ const orderSchema = new mongoose.Schema({
   ],
   totalAmount: { type: Number, required: true },
   paymentMethod: { type: String, enum: ['COD', 'Online'], default: 'COD' },
-  paymentStatus: { type: String, enum: ['Pending', 'Paid'], default: 'Pending' },
+  paymentStatus: { type: String, enum: ['Pending', 'Pending Verification', 'Paid'], default: 'Pending' },
   transactionId: { type: String, default: '' },
   status: { type: String, default: 'Preparing' },
   createdAt: { type: Date, default: Date.now }

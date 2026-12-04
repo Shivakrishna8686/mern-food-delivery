@@ -1,8 +1,9 @@
-import { useState, useEffect } from 'react';
+﻿import { useState, useEffect } from 'react';
 import api from '../api/axios';
 
 export default function AdminPanel({ foods, orders, fetchFoods, fetchOrders, showNotice }) {
   const [users, setUsers] = useState([]);
+  const [smsText, setSmsText] = useState('');
   const [newFood, setNewFood] = useState({
     name: '',
     category: 'Main Course',
@@ -52,6 +53,24 @@ export default function AdminPanel({ foods, orders, fetchFoods, fetchOrders, sho
     await api.patch(`/orders/${id}/status`, { status });
     fetchOrders();
     showNotice(`Order marked as ${status}`);
+  };
+
+  const handleVerifyPayment = async (id) => {
+    await api.patch(`/orders/${id}/verify-payment`);
+    fetchOrders();
+    showNotice('Payment verified and marked Paid!');
+  };
+
+  const handleSimulateWebhook = async (e) => {
+    e.preventDefault();
+    try {
+      const res = await api.post('/orders/upi-webhook', { text: smsText });
+      setSmsText('');
+      fetchOrders();
+      showNotice(res.data.message);
+    } catch (err) {
+      showNotice(err.response?.data?.error || 'Webhook match failed');
+    }
   };
 
   const handleDeleteOrder = async (id) => {
@@ -120,6 +139,23 @@ export default function AdminPanel({ foods, orders, fetchFoods, fetchOrders, sho
 
       <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
         <section className="cart-section">
+          <h2>Test Automated UPI Webhook</h2>
+          <p style={{ fontSize: '13px', color: '#666', margin: '6px 0 12px' }}>
+            Paste a sample bank SMS containing a pending order's 12-digit UTR to auto-verify it:
+          </p>
+          <form onSubmit={handleSimulateWebhook} className="checkout-form">
+            <input
+              type="text"
+              placeholder="e.g., Rs.249 credited to your A/c via UPI Ref 412345678901"
+              value={smsText}
+              onChange={(e) => setSmsText(e.target.value)}
+              required
+            />
+            <button type="submit" className="order-btn">Simulate Bank SMS Webhook</button>
+          </form>
+        </section>
+
+        <section className="cart-section">
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
             <h2>Live Customer Orders ({orders.length})</h2>
             {orders.length > 0 && (
@@ -141,6 +177,21 @@ export default function AdminPanel({ foods, orders, fetchFoods, fetchOrders, sho
               </div>
               <small>{order.address}</small>
               <small>Items: {order.items.map((i) => `${i.name} x${i.quantity}`).join(', ')}</small>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '4px' }}>
+                <span className="status">
+                  {order.paymentMethod === 'Online'
+                    ? `${order.paymentStatus} • UTR: ${order.transactionId}`
+                    : `COD • ${order.paymentStatus}`}
+                </span>
+                {order.paymentStatus === 'Pending Verification' && (
+                  <button
+                    style={{ padding: '4px 10px', fontSize: '12px', background: '#0b875b' }}
+                    onClick={() => handleVerifyPayment(order._id)}
+                  >
+                    Verify Payment
+                  </button>
+                )}
+              </div>
             </div>
           ))}
         </section>
@@ -163,4 +214,3 @@ export default function AdminPanel({ foods, orders, fetchFoods, fetchOrders, sho
     </div>
   );
 }
-
