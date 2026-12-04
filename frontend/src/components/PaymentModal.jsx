@@ -23,7 +23,7 @@ export default function PaymentModal({ totalAmount, onConfirm, onCancel }) {
           <h3>QuickBite Secure Pay</h3>
           <button type="button" className="close-btn" onClick={onCancel}>?</button>
         </div>
-        <p className="pay-amount">Amount Payable: <strong>?{totalAmount}</strong></p>
+        <p className="pay-amount">Amount Payable: <strong>₹{totalAmount}</strong></p>
 
         <div className="pay-tabs">
           <button type="button" className={method === 'UPI' ? 'pill active' : 'pill'} onClick={() => setMethod('UPI')}>
