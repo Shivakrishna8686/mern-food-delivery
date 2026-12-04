@@ -1,8 +1,8 @@
-# QuickBite Express - MERN Stack Food Delivery App
+﻿# QuickBite Express - MERN Stack Food Delivery App
 
 A full-stack food delivery web application built with MongoDB, Express, React, and Node.js.
 
-**Live Demo:** https://vercel.app
+**Live Demo:** https://mern-food-delivery-steel.vercel.app
 
 ## Features
 - **Menu & Real-Time Filtering:** Browse dishes with instant search and category pills.
