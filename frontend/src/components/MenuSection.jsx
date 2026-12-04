@@ -22,7 +22,7 @@
           {categories.map((cat) => (
             <button
               key={cat}
-              className={selectedCategory === cat • 'pill active' : 'pill'}
+              className={selectedCategory === cat ? 'pill active' : 'pill'}
               onClick={() => setSelectedCategory(cat)}
             >
               {cat}

@@ -16,7 +16,7 @@ export default function MyOrders() {
   return (
     <section className="cart-section" style={{ maxWidth: '800px', margin: '0 auto' }}>
       <h2>My Order History ({myOrders.length})</h2>
-      {myOrders.length === 0 • (
+      {myOrders.length === 0 ? (
         <p className="empty" style={{ marginTop: '12px' }}>You haven't placed any orders while logged in yet.</p>
       ) : (
         <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', marginTop: '16px' }}>
@@ -34,7 +34,7 @@ export default function MyOrders() {
               </div>
               <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
                 <span className="badge">
-                  {order.paymentMethod === 'Online' • `Paid Online (${order.transactionId})` : 'Cash on Delivery'}
+                  {order.paymentMethod === 'Online' ? `Paid Online (${order.transactionId})` : 'Cash on Delivery'}
                 </span>
               </div>
             </div>

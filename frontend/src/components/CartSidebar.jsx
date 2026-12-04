@@ -33,7 +33,7 @@ export default function CartSidebar({
   return (
     <aside className="cart-section">
       <h2>Your Cart ({cart.reduce((sum, i) => sum + i.quantity, 0)})</h2>
-      {cart.length === 0 • (
+      {cart.length === 0 ? (
         <p className="empty">Your cart is empty.</p>
       ) : (
         <>
@@ -72,7 +72,7 @@ export default function CartSidebar({
               <option value="Online">Pay Online (UPI / Card)</option>
             </select>
             <button type="submit" className="order-btn">
-              {paymentMethod === 'Online' • `Proceed to Pay ₹${totalAmount}` : 'Place Order'}
+              {paymentMethod === 'Online' ? `Proceed to Pay ₹${totalAmount}` : 'Place Order'}
             </button>
           </form>
         </>

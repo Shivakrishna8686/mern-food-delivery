@@ -26,16 +26,16 @@ export default function PaymentModal({ totalAmount, onConfirm, onCancel }) {
         <p className="pay-amount">Amount Payable: <strong>â‚¹{totalAmount}</strong></p>
 
         <div className="pay-tabs">
-          <button type="button" className={method === 'UPI' • 'pill active' : 'pill'} onClick={() => setMethod('UPI')}>
+          <button type="button" className={method === 'UPI' ? 'pill active' : 'pill'} onClick={() => setMethod('UPI')}>
             UPI / QR
           </button>
-          <button type="button" className={method === 'Card' • 'pill active' : 'pill'} onClick={() => setMethod('Card')}>
+          <button type="button" className={method === 'Card' ? 'pill active' : 'pill'} onClick={() => setMethod('Card')}>
             Credit / Debit Card
           </button>
         </div>
 
         <form onSubmit={handlePay} className="checkout-form" style={{ marginTop: '14px' }}>
-          {method === 'UPI' • (
+          {method === 'UPI' ? (
             <input
               type="text"
               placeholder="Enter UPI ID (e.g., shiva@okicici)"
@@ -60,7 +60,7 @@ export default function PaymentModal({ totalAmount, onConfirm, onCancel }) {
             </>
           )}
           <button type="submit" className="order-btn" disabled={processing}>
-            {processing • 'Processing Payment...' : `Pay â‚¹${totalAmount} Now`}
+            {processing ? 'Processing Payment...' : `Pay â‚¹${totalAmount} Now`}
           </button>
         </form>
       </div>
