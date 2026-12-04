@@ -129,7 +129,7 @@ export default function AdminPanel({ foods, orders, fetchFoods, fetchOrders, sho
           {orders.map((order) => (
             <div key={order._id} className="order-card">
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px' }}>
-                <strong>{order.customerName} ï¿½ ₹{order.totalAmount}</strong>
+                <strong>{order.customerName} — ₹{order.totalAmount}</strong>
                 <div style={{ display: 'flex', gap: '6px', alignItems: 'center' }}>
                   <select value={order.status} onChange={(e) => handleStatusChange(order._id, e.target.value)}>
                     <option value="Preparing">Preparing</option>
