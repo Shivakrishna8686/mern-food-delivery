@@ -1,4 +1,4 @@
-import { useState } from 'react';
+﻿import { useState } from 'react';
 import api from '../api/axios';
 
 export default function AuthForm({ onSuccess, showNotice }) {
@@ -8,7 +8,7 @@ export default function AuthForm({ onSuccess, showNotice }) {
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      const endpoint = isRegister ? '/auth/register' : '/auth/login';
+      const endpoint = isRegister • '/auth/register' : '/auth/login';
       const res = await api.post(endpoint, form);
       onSuccess(res.data);
     } catch (err) {
@@ -18,7 +18,7 @@ export default function AuthForm({ onSuccess, showNotice }) {
 
   return (
     <div className="auth-card">
-      <h2>{isRegister ? 'Create Account' : 'Welcome Back'}</h2>
+      <h2>{isRegister • 'Create Account' : 'Welcome Back'}</h2>
       <p className="hint">Tip: Register with <strong>admin@quickbite.com</strong> to unlock the Admin Panel.</p>
       <form onSubmit={handleSubmit} className="checkout-form">
         {isRegister && (
@@ -44,11 +44,12 @@ export default function AuthForm({ onSuccess, showNotice }) {
           value={form.password}
           onChange={(e) => setForm({ ...form, password: e.target.value })}
         />
-        <button type="submit" className="order-btn">{isRegister ? 'Sign Up' : 'Login'}</button>
+        <button type="submit" className="order-btn">{isRegister • 'Sign Up' : 'Login'}</button>
       </form>
       <p className="switch-auth" onClick={() => setIsRegister(!isRegister)}>
-        {isRegister ? 'Already have an account? Login' : "Don't have an account? Sign Up"}
+        {isRegister • 'Already have an account? Login' : "Don't have an account? Sign Up"}
       </p>
     </div>
   );
 }
+

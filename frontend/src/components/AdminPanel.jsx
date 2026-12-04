@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+﻿import { useState, useEffect } from 'react';
 import api from '../api/axios';
 
 export default function AdminPanel({ foods, orders, fetchFoods, fetchOrders, showNotice }) {
@@ -87,7 +87,7 @@ export default function AdminPanel({ foods, orders, fetchFoods, fetchOrders, sho
           </select>
           <input
             type="number"
-            placeholder="Price (?)"
+            placeholder="Price (₹)"
             required
             value={newFood.price}
             onChange={(e) => setNewFood({ ...newFood, price: e.target.value })}
@@ -112,7 +112,7 @@ export default function AdminPanel({ foods, orders, fetchFoods, fetchOrders, sho
         <h3 style={{ marginTop: '24px' }}>Manage Menu Items</h3>
         {foods.map((f) => (
           <div key={f._id} className="cart-item">
-            <span>{f.name} (₹{f.price})</span>
+            <span>{f.name} (â‚¹{f.price})</span>
             <button className="danger-btn" onClick={() => handleDeleteFood(f._id)}>Delete</button>
           </div>
         ))}
@@ -129,7 +129,7 @@ export default function AdminPanel({ foods, orders, fetchFoods, fetchOrders, sho
           {orders.map((order) => (
             <div key={order._id} className="order-card">
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px' }}>
-                <strong>{order.customerName} � ₹{order.totalAmount}</strong>
+                <strong>{order.customerName} ï¿½ â‚¹{order.totalAmount}</strong>
                 <div style={{ display: 'flex', gap: '6px', alignItems: 'center' }}>
                   <select value={order.status} onChange={(e) => handleStatusChange(order._id, e.target.value)}>
                     <option value="Preparing">Preparing</option>
@@ -163,3 +163,4 @@ export default function AdminPanel({ foods, orders, fetchFoods, fetchOrders, sho
     </div>
   );
 }
+

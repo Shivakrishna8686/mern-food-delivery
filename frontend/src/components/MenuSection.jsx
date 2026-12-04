@@ -1,4 +1,4 @@
-export default function MenuSection({
+﻿export default function MenuSection({
   foods,
   categories,
   selectedCategory,
@@ -22,7 +22,7 @@ export default function MenuSection({
           {categories.map((cat) => (
             <button
               key={cat}
-              className={selectedCategory === cat ? 'pill active' : 'pill'}
+              className={selectedCategory === cat • 'pill active' : 'pill'}
               onClick={() => setSelectedCategory(cat)}
             >
               {cat}
@@ -40,7 +40,7 @@ export default function MenuSection({
               <h3>{food.name}</h3>
               <p>{food.description}</p>
               <div className="food-footer">
-                <strong>₹{food.price}</strong>
+                <strong>â‚¹{food.price}</strong>
                 <button onClick={() => addToCart(food)}>Add +</button>
               </div>
             </div>
@@ -50,3 +50,4 @@ export default function MenuSection({
     </section>
   );
 }
+

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+﻿import { useState } from 'react';
 import PaymentModal from './PaymentModal';
 
 export default function CartSidebar({
@@ -33,7 +33,7 @@ export default function CartSidebar({
   return (
     <aside className="cart-section">
       <h2>Your Cart ({cart.reduce((sum, i) => sum + i.quantity, 0)})</h2>
-      {cart.length === 0 ? (
+      {cart.length === 0 • (
         <p className="empty">Your cart is empty.</p>
       ) : (
         <>
@@ -41,7 +41,7 @@ export default function CartSidebar({
             <div key={item._id} className="cart-item">
               <div>
                 <strong>{item.name}</strong>
-                <div>?{item.price} x {item.quantity}</div>
+                <div>₹{item.price} x {item.quantity}</div>
               </div>
               <div className="qty-controls">
                 <button onClick={() => updateQuantity(item._id, -1)}>-</button>
@@ -50,7 +50,7 @@ export default function CartSidebar({
               </div>
             </div>
           ))}
-          <div className="total">Total: ?{totalAmount}</div>
+          <div className="total">Total: ₹{totalAmount}</div>
 
           <form onSubmit={handleCheckoutSubmit} className="checkout-form">
             <input
@@ -72,7 +72,7 @@ export default function CartSidebar({
               <option value="Online">Pay Online (UPI / Card)</option>
             </select>
             <button type="submit" className="order-btn">
-              {paymentMethod === 'Online' ? `Proceed to Pay ?${totalAmount}` : 'Place Order'}
+              {paymentMethod === 'Online' • `Proceed to Pay ₹${totalAmount}` : 'Place Order'}
             </button>
           </form>
         </>
@@ -90,12 +90,13 @@ export default function CartSidebar({
         <h3>Recent Orders</h3>
         {orders.slice(0, 5).map((order) => (
           <div key={order._id} className="order-card">
-            <div><strong>{order.customerName}</strong> � ?{order.totalAmount}</div>
+            <div><strong>{order.customerName}</strong> — ₹{order.totalAmount}</div>
             <small>{order.address}</small>
-            <span className="status">{order.status} � {order.paymentStatus}</span>
+            <span className="status">{order.status} • {order.paymentStatus}</span>
           </div>
         ))}
       </div>
     </aside>
   );
 }
+
