@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+﻿import { useState, useEffect } from 'react';
 import api from '../api/axios';
 
 export default function MyOrders() {
@@ -23,14 +23,14 @@ export default function MyOrders() {
           {myOrders.map((order) => (
             <div key={order._id} className="order-card" style={{ padding: '14px' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                <strong>Order #{order._id.slice(-6).toUpperCase()} ï¿½ ₹{order.totalAmount}</strong>
+                <strong>Order #{order._id.slice(-6).toUpperCase()} — ₹{order.totalAmount}</strong>
                 <span className="status">{order.status}</span>
               </div>
               <small style={{ color: '#666' }}>
-                {new Date(order.createdAt).toLocaleString()} ï¿½ Delivered to: {order.address}
+                {new Date(order.createdAt).toLocaleString()} • Delivered to: {order.address}
               </small>
               <div style={{ margin: '6px 0', fontSize: '14px' }}>
-                {order.items.map((i) => `${i.name} ï¿½ ${i.quantity}`).join(', ')}
+                {order.items.map((i) => `${i.name} × ${i.quantity}`).join(', ')}
               </div>
               <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
                 <span className="badge">
@@ -44,4 +44,3 @@ export default function MyOrders() {
     </section>
   );
 }
-
