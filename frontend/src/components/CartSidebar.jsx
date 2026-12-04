@@ -1,3 +1,6 @@
+import { useState } from 'react';
+import PaymentModal from './PaymentModal';
+
 export default function CartSidebar({
   cart,
   updateQuantity,
@@ -9,6 +12,24 @@ export default function CartSidebar({
   placeOrder,
   orders
 }) {
+  const [paymentMethod, setPaymentMethod] = useState('COD');
+  const [showGateway, setShowGateway] = useState(false);
+
+  const handleCheckoutSubmit = (e) => {
+    e.preventDefault();
+    if (!cart.length || !customerName || !address) return;
+    if (paymentMethod === 'Online') {
+      setShowGateway(true);
+    } else {
+      placeOrder({ paymentMethod: 'COD', paymentStatus: 'Pending', transactionId: '' });
+    }
+  };
+
+  const handleOnlineSuccess = (transactionId) => {
+    setShowGateway(false);
+    placeOrder({ paymentMethod: 'Online', paymentStatus: 'Paid', transactionId });
+  };
+
   return (
     <aside className="cart-section">
       <h2>Your Cart ({cart.reduce((sum, i) => sum + i.quantity, 0)})</h2>
@@ -20,7 +41,7 @@ export default function CartSidebar({
             <div key={item._id} className="cart-item">
               <div>
                 <strong>{item.name}</strong>
-                <div>â‚¹{item.price} x {item.quantity}</div>
+                <div>?{item.price} x {item.quantity}</div>
               </div>
               <div className="qty-controls">
                 <button onClick={() => updateQuantity(item._id, -1)}>-</button>
@@ -29,9 +50,9 @@ export default function CartSidebar({
               </div>
             </div>
           ))}
-          <div className="total">Total: â‚¹{totalAmount}</div>
+          <div className="total">Total: ?{totalAmount}</div>
 
-          <form onSubmit={placeOrder} className="checkout-form">
+          <form onSubmit={handleCheckoutSubmit} className="checkout-form">
             <input
               type="text"
               placeholder="Your Name"
@@ -46,18 +67,32 @@ export default function CartSidebar({
               onChange={(e) => setAddress(e.target.value)}
               required
             />
-            <button type="submit" className="order-btn">Place Order</button>
+            <select value={paymentMethod} onChange={(e) => setPaymentMethod(e.target.value)}>
+              <option value="COD">Cash on Delivery (COD)</option>
+              <option value="Online">Pay Online (UPI / Card)</option>
+            </select>
+            <button type="submit" className="order-btn">
+              {paymentMethod === 'Online' ? `Proceed to Pay ?${totalAmount}` : 'Place Order'}
+            </button>
           </form>
         </>
       )}
 
+      {showGateway && (
+        <PaymentModal
+          totalAmount={totalAmount}
+          onConfirm={handleOnlineSuccess}
+          onCancel={() => setShowGateway(false)}
+        />
+      )}
+
       <div className="orders-list">
         <h3>Recent Orders</h3>
-        {orders.map((order) => (
+        {orders.slice(0, 5).map((order) => (
           <div key={order._id} className="order-card">
-            <div><strong>{order.customerName}</strong> ï¿½ â‚¹{order.totalAmount}</div>
+            <div><strong>{order.customerName}</strong> — ?{order.totalAmount}</div>
             <small>{order.address}</small>
-            <span className="status">{order.status}</span>
+            <span className="status">{order.status} • {order.paymentStatus}</span>
           </div>
         ))}
       </div>

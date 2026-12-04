@@ -6,6 +6,11 @@ export default function Navbar({ view, setView, user, logout }) {
         <button className={view === 'menu' ? 'nav-btn active' : 'nav-btn'} onClick={() => setView('menu')}>
           Menu
         </button>
+        {user && (
+          <button className={view === 'my-orders' ? 'nav-btn active' : 'nav-btn'} onClick={() => setView('my-orders')}>
+            My Orders
+          </button>
+        )}
         {user?.role === 'admin' && (
           <button className={view === 'admin' ? 'nav-btn active' : 'nav-btn'} onClick={() => setView('admin')}>
             Admin Panel

@@ -2,11 +2,20 @@
 body { background: #f8f9fa; color: #222; }
 .container { max-width: 1200px; margin: 0 auto; padding: 20px; }
 .navbar { display: flex; justify-content: space-between; align-items: center; background: #ff5200; color: #fff; padding: 16px 24px; border-radius: 10px; margin-bottom: 24px; }
+.nav-actions { display: flex; align-items: center; gap: 10px; }
+.nav-btn { background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.4); }
+.nav-btn.active { background: #fff; color: #ff5200; }
+.user-tag { font-size: 14px; font-weight: 600; }
 .alert { background: #d4edda; color: #155724; padding: 12px; border-radius: 8px; margin-bottom: 16px; font-weight: 600; }
 .main-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 24px; }
+.filter-bar { display: flex; flex-direction: column; gap: 12px; margin: 12px 0 16px; }
+.search-input { padding: 12px; border: 1px solid #ddd; border-radius: 8px; font-size: 15px; width: 100%; }
+.category-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+.pill { background: #e9ecef; color: #333; padding: 6px 14px; border-radius: 20px; font-size: 13px; }
+.pill.active { background: #ff5200; color: #fff; }
 .food-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; margin-top: 12px; }
 .food-card { background: #fff; border-radius: 10px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.08); display: flex; flex-direction: column; }
-.food-card img { width: 100 160px; object-fit: cover; }
+.food-card img { width: 100%; height: 160px; object-fit: cover; }
 .food-info { padding: 14px; display: flex; flex-direction: column; flex: 1; }
 .badge { font-size: 11px; background: #ffe8dc; color: #ff5200; padding: 3px 8px; border-radius: 4px; width: fit-content; margin-bottom: 6px; font-weight: 600; }
 .food-info p { font-size: 13px; color: #666; margin: 6px 0 12px; flex: 1; }
@@ -19,9 +28,21 @@ button:hover { background: #e04800; }
 .qty-controls button { padding: 4px 10px; }
 .total { font-size: 18px; font-weight: bold; margin: 16px 0; text-align: right; }
 .checkout-form { display: flex; flex-direction: column; gap: 10px; }
-.checkout-form input { padding: 10px; border: 1px solid #ccc; border-radius: 6px; }
-.order-btn { width: 100 12px; font-size: 15px; }
+.checkout-form input, .checkout-form select, .order-card select { padding: 10px; border: 1px solid #ccc; border-radius: 6px; }
+.order-btn { width: 100%; padding: 12px; font-size: 15px; }
 .orders-list { margin-top: 28px; border-top: 2px solid #f0f0f0; padding-top: 16px; }
 .order-card { background: #f9f9f9; padding: 10px; border-radius: 6px; margin-top: 8px; display: flex; flex-direction: column; gap: 4px; font-size: 14px; }
 .status { color: #0b875b; font-weight: 600; font-size: 12px; }
-@media (max-width: 768px) { .main-grid { grid-template-columns: 1fr; } }
+.auth-card { max-width: 420px; margin: 40px auto; background: #fff; padding: 28px; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.08); }
+.hint { font-size: 13px; color: #555; background: #fff3cd; padding: 8px; border-radius: 6px; margin: 10px 0 16px; }
+.switch-auth { margin-top: 14px; text-align: center; color: #ff5200; cursor: pointer; font-size: 14px; font-weight: 600; text-decoration: underline; }
+.switch-auth:hover { color: #cc4200; }
+.admin-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.danger-btn { background: #dc3545; padding: 5px 10px; font-size: 12px; }
+.modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.55); display: flex; align-items: center; justify-content: center; z-index: 1000; }
+.modal-card { background: #fff; padding: 24px; border-radius: 12px; width: 90%; max-width: 400px; box-shadow: 0 10px 30px rgba(0,0,0,0.2); }
+.modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+.close-btn { background: transparent; color: #555; font-size: 18px; padding: 2px 6px; }
+.pay-amount { background: #f8f9fa; padding: 10px; border-radius: 6px; margin-bottom: 12px; font-size: 15px; }
+.pay-tabs { display: flex; gap: 8px; }
+@media (max-width: 768px) { .main-grid, .admin-grid { grid-template-columns: 1fr; } }

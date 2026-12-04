@@ -1,6 +1,6 @@
 import express from 'express';
 import Order from '../models/Order.js';
-import { verifyAdmin } from '../middleware/authMiddleware.js';
+import { verifyAdmin, verifyUser, optionalUser } from '../middleware/authMiddleware.js';
 
 const router = express.Router();
 
@@ -9,9 +9,18 @@ router.get('/', async (req, res) => {
   res.json(orders);
 });
 
-router.post('/', async (req, res) => {
+router.get('/my-orders', verifyUser, async (req, res) => {
+  const orders = await Order.find({ userId: req.user.id }).sort({ createdAt: -1 });
+  res.json(orders);
+});
+
+router.post('/', optionalUser, async (req, res) => {
   try {
-    const savedOrder = await Order.create(req.body);
+    const orderData = {
+      ...req.body,
+      userId: req.user ? req.user.id : null
+    };
+    const savedOrder = await Order.create(orderData);
     res.status(201).json(savedOrder);
   } catch (err) {
     res.status(400).json({ error: err.message });

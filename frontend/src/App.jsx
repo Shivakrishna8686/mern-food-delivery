@@ -5,6 +5,7 @@ import MenuSection from './components/MenuSection';
 import CartSidebar from './components/CartSidebar';
 import AuthForm from './components/AuthForm';
 import AdminPanel from './components/AdminPanel';
+import MyOrders from './components/MyOrders';
 import './App.css';
 
 export default function App() {
@@ -89,19 +90,22 @@ export default function App() {
 
   const totalAmount = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
 
-  const placeOrder = async (e) => {
-    e.preventDefault();
-    if (!cart.length || !customerName || !address) return;
+  const placeOrder = async (paymentDetails) => {
     await api.post('/orders', {
       customerName,
       address,
       items: cart.map(({ name, price, quantity }) => ({ name, price, quantity })),
-      totalAmount
+      totalAmount,
+      ...paymentDetails
     });
     setCart([]);
     setAddress('');
     fetchOrders();
-    showNotice('Order placed successfully!');
+    showNotice(
+      paymentDetails.paymentMethod === 'Online'
+        ? `Payment successful (${paymentDetails.transactionId})! Order placed.`
+        : 'Order placed successfully!'
+    );
   };
 
   return (
@@ -111,6 +115,8 @@ export default function App() {
       {message && <div className="alert">{message}</div>}
 
       {view === 'auth' && <AuthForm onSuccess={handleAuthSuccess} showNotice={showNotice} />}
+
+      {view === 'my-orders' && user && <MyOrders />}
 
       {view === 'admin' && user?.role === 'admin' && (
         <AdminPanel
